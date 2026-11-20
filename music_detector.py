@@ -9,6 +9,7 @@ class MusicDetector:
 
     YANDEX_SOURCES = (
         "ru.yandex.desktop.music",
+        "yandex-music-rust",
         "YandexMusic",
         "Яндекс Музыка",
     )

@@ -116,32 +116,6 @@ def _decrypt_value(value: str) -> str:
     return _dpapi_unprotect(raw).decode("utf-8")
 
 
-def _restrict_acl(path: Path) -> None:
-    user = os.environ.get("USERNAME", "")
-    if not user:
-        return
-
-    try:
-        subprocess.run(
-            [
-                "icacls",
-                str(path),
-                "/inheritance:r",
-                "/grant:r",
-                f"{user}:(OI)(CI)F",
-                "SYSTEM:(OI)(CI)F",
-                "/c",
-            ],
-            check=False,
-            capture_output=True,
-        )
-    except Exception:
-        pass
-
-
-_restrict_acl(APP_DIR)
-
-
 def parse_proxy_link(link: str) -> tuple[str, int, str]:
 
     link = link.strip()

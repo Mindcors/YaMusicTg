@@ -80,7 +80,7 @@ py -3.12 -m pip install pyinstaller
 Соберите приложение:
 
 ```bash
-py -3.12 -m PyInstaller --onefile --windowed --clean --noconfirm --name YaMusicTG --icon=icon.ico --add-data "icon.ico;." --collect-all winsdk main.py
+py -3.12 -m PyInstaller --clean --noconfirm YaMusicTG.spec
 ```
 
 Готовый файл появится в:
